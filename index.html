@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPS · Sistem Peringatan Dini Multi-Bencana</title>
+<meta name="description" content="Simulator sistem peringatan dini multi-bencana berbasis logika digital, flip-flop, dan filter Butterworth, terhubung dengan data terbuka BMKG.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1020'/%3E%3Cpath d='M3 17h6l3-9 5 17 3-8h9' fill='none' stroke='%23ff9f43' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#sensor">Lewati ke sensor</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <p class="eyebrow">Instrumentasi Kebencanaan · Departemen Teknik Instrumentasi ITS</p>
+      <h1>Sistem Peringatan Dini Multi-Bencana</h1>
+      <p class="sub">Gempa, banjir, dan gas/api: tiga sensor, tiga aktuator, penguncian flip-flop, filter Butterworth orde 6, dan data terbuka BMKG.</p>
+    </div>
+    <nav class="toplinks" aria-label="Navigasi bagian">
+      <a href="#sensor">Sensor</a><a href="#keluaran">Keluaran</a><a href="#bmkg">BMKG</a><a href="#analisis">Analisis</a><a href="#tentang">Tentang</a>
+    </nav>
+  </div>
+</header>
+
+<section class="status wrap" aria-label="Status sistem">
+  <div id="levelBox" class="level" data-level="0" role="status" aria-live="polite">
+    <span class="level-k">Tingkat sinyal</span>
+    <strong id="levelText">AMAN</strong>
+    <span id="levelWhy" class="level-why">Tidak ada bahaya terdeteksi.</span>
+  </div>
+  <div class="outs" id="outLeds" aria-label="Keluaran aktuator">
+    <div class="led" id="ledA1"><i></i><b>A1</b><span>Sirine</span><em id="ledA1t">OFF</em></div>
+    <div class="led" id="ledA2"><i></i><b>A2</b><span>Pompa</span><em id="ledA2t">OFF</em></div>
+    <div class="led" id="ledA3"><i></i><b>A3</b><span>Tutup gas</span><em id="ledA3t">OFF</em></div>
+    <div class="led" id="ledCoil"><i></i><b>KUMPARAN</b><span>Katup NC</span><em id="ledCoilt">ON · terbuka</em></div>
+  </div>
+  <div class="ctl">
+    <button id="btnReset" class="btn primary" type="button" title="Melepas kunci hanya jika kondisi sudah aman">RESET</button>
+    <label class="chk"><input type="checkbox" id="chkSound"> Suara sirine</label>
+    <button id="btnPause" class="btn" type="button" aria-pressed="false">Jeda</button>
+  </div>
+</section>
+
+<div id="banner" class="banner wrap" hidden></div>
+
+<main class="wrap">
+
+<!-- ====================== SENSOR ====================== -->
+<section id="sensor" class="block">
+  <div class="block-h">
+    <h2>Sensor, filter, dan deteksi</h2>
+    <p>Abu-abu: sinyal mentah. Berwarna: setelah filter. Lampu “tanpa filter” menunjukkan apa yang akan terjadi jika sinyal mentah langsung dibandingkan dengan ambang.</p>
+  </div>
+  <div class="cards">
+
+    <article class="card" data-ch="s1" style="--ch:var(--c1)">
+      <header>
+        <h3><span class="tag">S1</span> Gempa · ADXL335</h3>
+        <span class="spec">Band-pass 0,1–20 Hz · fs 200 Hz</span>
+      </header>
+      <canvas id="cv_s1" height="150" aria-label="Sinyal S1 mentah dan tersaring"></canvas>
+      <div class="lamps">
+        <span class="lamp" id="lf_s1"><i></i>Setelah filter: <b>aman</b></span>
+        <span class="lamp raw" id="lr_s1"><i></i>Tanpa filter: <b>aman</b></span>
+        <span class="val" id="v_s1">0,000 g RMS</span>
+      </div>
+      <div class="row">
+        <label>Sumber
+          <select id="src_s1"><option value="manual">Manual (tombol)</option><option value="bmkg">Data BMKG</option></select>
+        </label>
+        <button class="btn ev" id="ev_s1" type="button" aria-pressed="false">Getaran 5 Hz</button>
+        <label>Ambang <input id="th_s1" type="number" step="0.01" min="0.01" value="0.08"> g RMS</label>
+      </div>
+      <p class="note" id="n_s1"></p>
+    </article>
+
+    <article class="card" data-ch="s2" style="--ch:var(--c2)">
+      <header>
+        <h3><span class="tag">S2</span> Banjir · Float switch</h3>
+        <span class="spec">Band-stop 1–5 Hz · fs 20 Hz</span>
+      </header>
+      <canvas id="cv_s2" height="150" aria-label="Sinyal S2 mentah dan tersaring"></canvas>
+      <div class="lamps">
+        <span class="lamp" id="lf_s2"><i></i>Setelah filter: <b>aman</b></span>
+        <span class="lamp raw" id="lr_s2"><i></i>Tanpa filter: <b>aman</b></span>
+        <span class="val" id="v_s2">0,00</span>
+      </div>
+      <div class="row">
+        <label>Sumber
+          <select id="src_s2"><option value="manual">Manual (tombol)</option><option value="bmkg">Data BMKG</option></select>
+        </label>
+        <button class="btn ev" id="ev_s2" type="button" aria-pressed="false">Air naik</button>
+        <label>Ambang <input id="th_s2" type="number" step="0.05" min="0.1" max="0.9" value="0.5"></label>
+      </div>
+      <p class="note" id="n_s2"></p>
+    </article>
+
+    <article class="card" data-ch="s3" style="--ch:var(--c3)">
+      <header>
+        <h3><span class="tag">S3</span> Gas/asap · MQ-2</h3>
+        <span class="spec">Low-pass 0,5 Hz · fs 10 Hz</span>
+      </header>
+      <canvas id="cv_s3" height="150" aria-label="Sinyal S3 mentah dan tersaring"></canvas>
+      <div class="lamps">
+        <span class="lamp" id="lf_s3"><i></i>Setelah filter: <b>aman</b></span>
+        <span class="lamp raw" id="lr_s3"><i></i>Tanpa filter: <b>aman</b></span>
+        <span class="val" id="v_s3">0,00 V</span>
+      </div>
+      <div class="row">
+        <span class="fixed">Sumber: lokal</span>
+        <button class="btn ev" id="ev_s3" type="button" aria-pressed="false">Asap/gas uji</button>
+        <label>Ambang <input id="th_s3" type="number" step="0.1" min="0.5" max="3" value="1.2"> V</label>
+      </div>
+      <p class="note">BMKG tidak menyediakan data gas atau kebakaran lokal, jadi S3 selalu dari sensor.</p>
+    </article>
+
+    <article class="card" data-ch="cam" style="--ch:var(--c4)">
+      <header>
+        <h3><span class="tag">CAM</span> Konfirmasi citra · ESP32-CAM</h3>
+        <span class="spec">High-pass 0,1 Hz · 15 fps</span>
+      </header>
+      <canvas id="cv_cam" height="150" aria-label="Piksel berubah per frame"></canvas>
+      <div class="lamps">
+        <span class="lamp" id="lf_cam"><i></i>Terkonfirmasi: <b>tidak</b></span>
+        <span class="lamp raw" id="lr_cam"><i></i>Tanpa filter: <b>aman</b></span>
+        <span class="val" id="v_cam">0 px</span>
+      </div>
+      <div class="row">
+        <span class="fixed">Sumber: simulasi</span>
+        <button class="btn ev" id="ev_cam" type="button" aria-pressed="false">Objek di kamera</button>
+        <label>Ambang <input id="th_cam" type="number" step="1000" min="1000" value="15000"> px</label>
+      </div>
+      <p class="note">Hanya konfirmasi tambahan (ditahan 6 detik); tidak menggerakkan aktuator.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- ====================== KELUARAN ====================== -->
+<section id="keluaran" class="block">
+  <div class="block-h">
+    <h2>Keluaran sinyal</h2>
+    <p>Garis waktu 60 detik: status terkunci L1–L3, keluaran A1–A3, dan kumparan katup (NOT A3).</p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <canvas id="cv_out" height="230" aria-label="Garis waktu keluaran"></canvas>
+      <div class="acts" id="acts"></div>
+      <div class="btnrow">
+        <button class="btn" id="dlSensor" type="button">Unduh sinyal sensor 10 dtk (CSV)</button>
+        <button class="btn" id="dlOut" type="button">Unduh keluaran 60 dtk (CSV)</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="ph">Tabel kebenaran</h3>
+      <table class="tt" id="tt"><thead><tr><th>S1</th><th>S2</th><th>S3</th><th>A1</th><th>A2</th><th>A3</th><th>Kumparan</th></tr></thead><tbody></tbody></table>
+      <p class="eq">A1 = S1 + S2 + S3 &nbsp;·&nbsp; A2 = S2 &nbsp;·&nbsp; A3 = S1 + S3 &nbsp;·&nbsp; Kumparan = A3&#772;<br>
+      Baris yang menyala mengikuti status <em>terkunci</em> (L1–L3), bukan sinyal sesaat.</p>
+      <h3 class="ph">Log kejadian</h3>
+      <ol class="log" id="log" aria-live="polite"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== BMKG ====================== -->
+<section id="bmkg" class="block">
+  <div class="block-h">
+    <h2>Data BMKG terbaru</h2>
+    <p>Gempa bumi, peringatan dini cuaca (nowcast), dan prakiraan cuaca. Data dapat dihubungkan ke S1 dan S2 sebagai sinyal virtual.</p>
+    <p class="srcline"><span id="srcChip" class="chip">Memuat…</span> <button id="btnReload" class="btn small" type="button">Muat ulang</button> <span id="srcDetail" class="muted"></span></p>
+  </div>
+
+  <div class="grid3">
+    <article class="panel" id="pQuake"><h3 class="ph">Gempa terbaru</h3><div id="quakeBody" class="muted">Memuat…</div></article>
+    <article class="panel" id="pAlerts"><h3 class="ph">Peringatan dini cuaca</h3><div id="alertBody" class="muted">Memuat…</div></article>
+    <article class="panel" id="pLink">
+      <h3 class="ph">Tautan data BMKG ke sinyal</h3>
+      <div class="form">
+        <label>Lokasi stasiun
+          <input id="lk_lat" type="number" step="0.0001" aria-label="Lintang"> <input id="lk_lon" type="number" step="0.0001" aria-label="Bujur">
+        </label>
+        <button id="btnGeo" class="btn small" type="button">Pakai lokasi saya</button>
+        <label>Radius gempa <input id="lk_rad" type="number" min="10" step="10"> km</label>
+        <label>Magnitudo ≥ <input id="lk_mag" type="number" min="1" max="9" step="0.1"></label>
+        <label>Umur ≤ <input id="lk_age" type="number" min="1" step="5"> menit</label>
+        <label>Provinsi (S2)
+          <select id="lk_prov"><option value="">Semua provinsi</option></select>
+        </label>
+      </div>
+      <div id="linkState" class="linkstate"></div>
+      <button id="btnReplay" class="btn" type="button">Putar ulang gempa terbaru ke S1</button>
+    </article>
+  </div>
+
+  <div class="grid2 gap">
+    <article class="panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="dirasakan" class="tab on">15 gempa dirasakan</button>
+        <button role="tab" aria-selected="false" data-tab="m5" class="tab">15 gempa M ≥ 5,0</button>
+      </div>
+      <div class="tablewrap"><table class="data" id="quakeTable"></table></div>
+    </article>
+    <article class="panel"><h3 class="ph">Prakiraan cuaca</h3><div id="wxBody" class="muted">Memuat…</div></article>
+  </div>
+</section>
+
+<!-- ====================== ANALISIS ====================== -->
+<section id="analisis" class="block">
+  <div class="block-h">
+    <h2>Analisis sinyal</h2>
+    <p>Domain frekuensi dan respons filter dihitung langsung dari simulasi di halaman ini.</p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3 class="ph">Spektrum S1 (1024 sampel terakhir, jendela Hann)</h3>
+      <canvas id="cv_spec" height="210" aria-label="Spektrum amplitudo S1"></canvas>
+      <p class="legend"><span class="sw raw"></span>mentah <span class="sw" style="--ch:var(--c1)"></span>tersaring</p>
+    </div>
+    <div class="panel">
+      <h3 class="ph">Respons magnitudo filter
+        <select id="bodeSel" aria-label="Pilih filter"><option value="s1">S1 band-pass</option><option value="s2">S2 band-stop</option><option value="s3">S3 low-pass</option><option value="cam">CAM high-pass</option></select>
+      </h3>
+      <canvas id="cv_bode" height="210" aria-label="Respons magnitudo filter"></canvas>
+    </div>
+  </div>
+
+  <div class="panel report">
+    <h3 class="ph">Hasil simulasi pada laporan (ADXL335 dan kanal lain)</h3>
+    <div class="grid2 inner">
+      <div>
+        <table class="data">
+          <thead><tr><th>Sensor</th><th>SNR sebelum</th><th>SNR sesudah</th><th>Pengurangan noise</th></tr></thead>
+          <tbody>
+            <tr><td>ADXL335</td><td>0,5 dB</td><td>30,0 dB</td><td>29,6 dB</td></tr>
+            <tr><td>Float switch</td><td>7,8 dB</td><td>25,2 dB</td><td>17,4 dB</td></tr>
+            <tr><td>MQ-2</td><td>10,2 dB</td><td>32,8 dB</td><td>22,5 dB</td></tr>
+            <tr><td>Kamera</td><td>1,9 dB</td><td>23,0 dB</td><td>21,1 dB</td></tr>
+          </tbody>
+        </table>
+        <p class="muted small">Angka dari laporan; bergantung pada noise yang dimodelkan di sana, belum mewakili kinerja alat. Simulator halaman ini memakai model noise sendiri sehingga angkanya tidak identik.</p>
+      </div>
+      <dl class="five">
+        <dt>Waktu</dt><dd>x[n] = x(nTs): getaran 5 Hz + drift 0,02 Hz + gangguan 50 Hz + noise.</dd>
+        <dt>Frekuensi</dt><dd>Sebelum filter tampak 0,02 / 5 / 50 Hz; sesudah filter hanya 5 Hz bertahan.</dd>
+        <dt>s</dt><dd>H(s) = 314,16/(s + 314,16), kutub −314,16 (pembatas pita RC 50 Hz).</dd>
+        <dt>z</dt><dd>H(z) = 0,4399(1 + z⁻¹)/(1 − 0,1202 z⁻¹) pada fs 200 Hz.</dd>
+        <dt>Ruang keadaan</dt><dd>A = −314,16; B = 314,16; C = 1; D = 0. Setelah filter orde 12: A berukuran 12×12.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== TENTANG ====================== -->
+<section id="tentang" class="block about">
+  <h2>Tentang proyek</h2>
+  <p>Halaman ini mewujudkan laporan <em>Rancang Bangun Sistem Peringatan Dini Multi-Bencana Berbasis Logika Digital, Flip-Flop, dan MUX/DEMUX</em> (Dzakwan Hanif Robi Ariendra, NRP 2042251123, Departemen Teknik Instrumentasi ITS) sebagai simulator yang dapat dibuka di browser. Perangkat keras belum diuji pada laporan; semua sinyal sensor di sini adalah <strong>model simulasi</strong>, bukan pengukuran.</p>
+  <p><strong>Purwarupa pembelajaran.</strong> Jangan dipakai sebagai satu-satunya sumber peringatan keselamatan. Untuk peringatan resmi gunakan <a href="https://www.bmkg.go.id" rel="noopener">BMKG</a> dan otoritas setempat.</p>
+  <p class="muted">Sumber data: BMKG (Badan Meteorologi, Klimatologi, dan Geofisika) — <a href="https://data.bmkg.go.id" rel="noopener">data.bmkg.go.id</a>. Data ditampilkan sesuai ketentuan penggunaan BMKG tanpa mengubah maknanya.</p>
+</section>
+
+</main>
+
+<footer class="foot"><div class="wrap">SPS Peringatan Dini · simulasi + data BMKG · <a href="https://github.com/" rel="noopener" id="ghLink">Kode sumber</a></div></footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

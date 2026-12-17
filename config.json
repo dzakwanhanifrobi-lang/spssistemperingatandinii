@@ -1,0 +1,8 @@
+{
+  "lokasi": { "nama": "ITS Surabaya (Sukolilo), perkiraan", "lat": -7.2819, "lon": 112.7949 },
+  "gempa": { "radiusKm": 500, "minMag": 5.0, "maxAgeMin": 60 },
+  "cuaca": [
+    { "nama": "Kemayoran, Jakarta Pusat (contoh dokumentasi BMKG)", "adm4": "31.71.03.1001" }
+  ],
+  "refreshDetik": 60
+}

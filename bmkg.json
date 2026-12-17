@@ -1,0 +1,204 @@
+{
+ "meta": {
+  "origin": "seed",
+  "note": "Data awal berisi cuplikan nyata dari BMKG (16-17 Des 2026) agar situs langsung tampil. Akan ditimpa otomatis saat GitHub Actions berjalan.",
+  "fetchedAt": "2026-12-17T01:37:00.000Z",
+  "source": "BMKG (Badan Meteorologi, Klimatologi, dan Geofisika) - https://data.bmkg.go.id",
+  "resources": {
+   "gempa.terbaru": "2026-12-17T01:37:00.000Z",
+   "gempa.dirasakan": "2026-12-16T21:38:00.000Z",
+   "gempa.m5": "2026-12-16T20:37:00.000Z",
+   "nowcast": "2026-12-16T11:41:00.000Z",
+   "cuaca.31.71.03.1001": "2026-12-16T20:47:00.000Z"
+  },
+  "errors": []
+ },
+ "gempa": {
+  "terbaru": {
+   "Infogempa": {
+    "gempa": {
+     "Tanggal": "16 Des 2026",
+     "Jam": "07:47:27 WIB",
+     "DateTime": "2026-12-16T00:47:27+00:00",
+     "Coordinates": "-8.33,120.39",
+     "Lintang": "8.33 LS",
+     "Bujur": "120.39 BT",
+     "Magnitude": "3.8",
+     "Kedalaman": "9 km",
+     "Wilayah": "Pusat gempa berada di laut 33 km utara Ruteng Manggarai NTT",
+     "Dirasakan": "III Kab. Manggarai",
+     "Shakemap": "20261216074727.mmi.jpg"
+    }
+   }
+  },
+  "m5": {
+   "Infogempa": {
+    "gempa": [
+     {
+      "Tanggal": "12 Des 2026",
+      "Jam": "18:20:37 WIB",
+      "DateTime": "2026-12-12T11:20:37+00:00",
+      "Coordinates": "3.00,126.81",
+      "Lintang": "3.00 LU",
+      "Bujur": "126.81 BT",
+      "Magnitude": "5.4",
+      "Kedalaman": "10 km",
+      "Wilayah": "111 km Tenggara MELONGUANE-SULUT",
+      "Potensi": "Tidak berpotensi tsunami"
+     },
+     {
+      "Tanggal": "12 Des 2026",
+      "Jam": "16:27:48 WIB",
+      "DateTime": "2026-12-12T09:27:48+00:00",
+      "Coordinates": "5.42,125.70",
+      "Lintang": "5.42 LU",
+      "Bujur": "125.70 BT",
+      "Magnitude": "5.5",
+      "Kedalaman": "178 km",
+      "Wilayah": "169 km BaratLaut PULAUKARATUNG-SULUT",
+      "Potensi": "Tidak berpotensi tsunami"
+     }
+    ]
+   }
+  },
+  "dirasakan": {
+   "Infogempa": {
+    "gempa": [
+     {
+      "Tanggal": "16 Des 2026",
+      "Jam": "07:47:27 WIB",
+      "DateTime": "2026-12-16T00:47:27+00:00",
+      "Coordinates": "-8.33,120.39",
+      "Lintang": "8.33 LS",
+      "Bujur": "120.39 BT",
+      "Magnitude": "3.8",
+      "Kedalaman": "9 km",
+      "Wilayah": "Pusat gempa berada di laut 33 km utara Ruteng Manggarai NTT",
+      "Dirasakan": "III Kab. Manggarai"
+     },
+     {
+      "Tanggal": "15 Des 2026",
+      "Jam": "18:51:58 WIB",
+      "DateTime": "2026-12-15T11:51:58+00:00",
+      "Coordinates": "-0.95,120.34",
+      "Lintang": "0.95 LS",
+      "Bujur": "120.34 BT",
+      "Magnitude": "3.0",
+      "Kedalaman": "5 km",
+      "Wilayah": "Pusat gempa berada di laut 68 km Barat Laut Poso",
+      "Dirasakan": "II-III Parigi"
+     }
+    ]
+   }
+  }
+ },
+ "nowcast": {
+  "lastBuild": 1797420805000,
+  "items": [
+   {
+    "title": "Hujan Lebat disertai Petir di Kep. Riau",
+    "link": "https://www.bmkg.go.id/alerts/nowcast/id/CKR20261216006_alert.xml",
+    "code": "CKR20261216006",
+    "provinsi": "Kep. Riau",
+    "description": "",
+    "author": "cuaca.ekstrem@bmkg.go.id (BMKG)",
+    "pubDate": 1797420300000
+   },
+   {
+    "title": "Hujan Lebat disertai Petir di Kalimantan Selatan",
+    "link": "https://www.bmkg.go.id/alerts/nowcast/id/CKS20261216004_alert.xml",
+    "code": "CKS20261216004",
+    "provinsi": "Kalimantan Selatan",
+    "description": "",
+    "author": "cuaca.ekstrem@bmkg.go.id (BMKG)",
+    "pubDate": 1797418800000
+   },
+   {
+    "title": "Hujan Lebat disertai Petir di Jakarta",
+    "link": "https://www.bmkg.go.id/alerts/nowcast/id/CJK20261216007_alert.xml",
+    "code": "CJK20261216007",
+    "provinsi": "Jakarta",
+    "description": "",
+    "author": "cuaca.ekstrem@bmkg.go.id (BMKG)",
+    "pubDate": 1797418800000,
+    "identifier": "2.49.0.1.360.0.2026.12.16.13.31.007",
+    "event": "Hujan Lebat dan Petir",
+    "urgency": "Immediate",
+    "severity": "Moderate",
+    "certainty": "Observed",
+    "effective": 1797419400000,
+    "expires": 1797429600000,
+    "headline": "Hujan Lebat disertai Petir di Jakarta",
+    "areaDesc": "Jakarta",
+    "web": "https://nowcasting.bmkg.go.id/infografis/CJK/2026/12/16/infografis.jpg"
+   }
+  ]
+ },
+ "cuaca": {
+  "31.71.03.1001": {
+   "lokasi": {
+    "adm1": "31",
+    "adm2": "31.71",
+    "adm3": "31.71.03",
+    "adm4": "31.71.03.1001",
+    "provinsi": "DKI Jakarta",
+    "kotkab": "Kota Adm. Jakarta Pusat",
+    "kecamatan": "Kemayoran",
+    "desa": "Kemayoran",
+    "lon": 106.8453837867,
+    "lat": -6.1647214778,
+    "timezone": "Asia/Jakarta"
+   },
+   "data": [
+    {
+     "cuaca": [
+      [
+       {
+        "datetime": "2026-12-16T21:00:00Z",
+        "t": 26,
+        "tcc": 89,
+        "tp": 0,
+        "weather": 2,
+        "weather_desc": "Cerah Berawan",
+        "weather_desc_en": "Partly Cloudy",
+        "wd_deg": 109,
+        "wd": "E",
+        "wd_to": "W",
+        "ws": 0.6,
+        "hu": 94,
+        "vs": null,
+        "vs_text": null,
+        "time_index": "7-8",
+        "analysis_date": "2026-12-16T12:00:00",
+        "image": "https://api-apps.bmkg.go.id/storage/icon/cuaca/cerah berawan-pm.svg",
+        "utc_datetime": "2026-12-16 21:00:00",
+        "local_datetime": "2026-12-17 04:00:00"
+       },
+       {
+        "datetime": "2026-12-17T00:00:00Z",
+        "t": 27,
+        "tcc": 100,
+        "tp": 0,
+        "weather": 3,
+        "weather_desc": "Berawan",
+        "weather_desc_en": "Mostly Cloudy",
+        "wd_deg": 207,
+        "wd": "S",
+        "wd_to": "N",
+        "ws": 4.4,
+        "hu": 91,
+        "vs": null,
+        "vs_text": null,
+        "time_index": "10-11",
+        "analysis_date": "2026-12-16T12:00:00",
+        "image": "https://api-apps.bmkg.go.id/storage/icon/cuaca/berawan-am.svg",
+        "utc_datetime": "2026-12-17 00:00:00",
+        "local_datetime": "2026-12-17 07:00:00"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "sps-peringatan-dini",
+  "version": "1.0.0",
+  "description": "Sistem Peringatan Dini Multi-Bencana: logika digital, flip-flop, filter Butterworth, terhubung data BMKG",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test sps.test.mjs",
+    "fetch": "node fetch-bmkg.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
